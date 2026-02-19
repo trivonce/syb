@@ -1,0 +1,16 @@
+export const REGIONS = [
+  {id:1,nameUz:"Toshkent shahri",nameRu:"г. Ташкент",icon:"🏙️"},
+  {id:2,nameUz:"Toshkent viloyati",nameRu:"Ташкентская обл.",icon:"🌿"},
+  {id:3,nameUz:"Samarqand viloyati",nameRu:"Самаркандская обл.",icon:"🏛️"},
+  {id:4,nameUz:"Farg'ona viloyati",nameRu:"Ферганская обл.",icon:"🌾"},
+  {id:5,nameUz:"Andijon viloyati",nameRu:"Андижанская обл.",icon:"🏭"},
+  {id:6,nameUz:"Namangan viloyati",nameRu:"Наманганская обл.",icon:"🌳"},
+  {id:7,nameUz:"Buxoro viloyati",nameRu:"Бухарская обл.",icon:"🕌"},
+  {id:8,nameUz:"Xorazm viloyati",nameRu:"Хорезмская обл.",icon:"🏰"},
+  {id:9,nameUz:"Qashqadaryo viloyati",nameRu:"Кашкадарьинская обл.",icon:"⛰️"},
+  {id:10,nameUz:"Surxondaryo viloyati",nameRu:"Сурхандарьинская обл.",icon:"🌄"},
+  {id:11,nameUz:"Jizzax viloyati",nameRu:"Джизакская обл.",icon:"🌻"},
+  {id:12,nameUz:"Sirdaryo viloyati",nameRu:"Сырдарьинская обл.",icon:"💧"},
+  {id:13,nameUz:"Navoiy viloyati",nameRu:"Навоийская обл.",icon:"⛏️"},
+  {id:14,nameUz:"Qoraqalpog'iston",nameRu:"Каракалпакстан",icon:"🏜️"},
+];

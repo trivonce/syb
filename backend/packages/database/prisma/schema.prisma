@@ -1,0 +1,628 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id        String   @id @default(uuid())
+  email     String?   @unique
+  phoneNumber String? @unique
+  telegramId  String? @unique
+  password  String?
+  name      String?
+  language  String?
+  isActive  Boolean  @default(true)
+  role      UserRole @default(USER)
+  
+  deletedAt DateTime?
+  
+  authProviders AuthProvider[]
+  telegramAccounts TelegramAccount[]
+  subscriptions Subscription[]
+  addresses     UserAddress[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  regionId   Int?
+  districtId Int?
+
+  region     Region?   @relation(fields: [regionId], references: [id])
+  district   District? @relation(fields: [districtId], references: [id])
+}
+
+
+
+
+
+enum AuthProviderType {
+  TELEGRAM
+  PASSWORD
+}
+
+model AuthProvider {
+  id        String           @id @default(uuid())
+  type      AuthProviderType
+  externalId String?         // e.g. telegramId
+  user      User             @relation(fields: [userId], references: [id])
+  userId    String
+  createdAt DateTime         @default(now())
+}
+
+
+model TelegramAccount {
+  id        String   @id @default(uuid())
+  telegramId String  @unique
+  username  String?
+  firstName String?
+  lastName  String?
+  photoUrl  String?
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([telegramId])
+  @@index([userId])
+}
+
+model UserAddress {
+  id        String   @id @default(uuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  
+  // Normalized address
+  region    Region?  @relation(fields: [regionId], references: [id])
+  regionId  Int?
+  district  District? @relation(fields: [districtId], references: [id])
+  districtId Int?
+
+  address   String
+  latitude  Decimal? @db.Decimal(12, 2)
+  longitude Decimal? @db.Decimal(12, 2)
+  
+  isDefault Boolean  @default(false)
+  
+  subscriptionDeliveryAddresses SubscriptionDeliveryAddress[]
+
+  
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([regionId])
+  @@index([districtId])
+}
+
+
+model Seller {
+  id                   String          @id @default(uuid())
+  name                 String
+  description          String?
+  waterSource          WaterSourceType
+  deliveryFee          Decimal         @db.Decimal(12, 2) @default(0)
+  depositPolicy        String?
+  commissionPercentage Decimal         @db.Decimal(12, 2)
+  isActive             Boolean         @default(true)
+  
+  deletedAt            DateTime?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  locations            SellerLocation[]
+  regions              SellerRegion[]
+  districts            SellerDistrict[]
+  subscriptions        Subscription[]
+  products             Product[]
+  deliveryAgents       DeliveryAgent[]
+  discountRules        DiscountRule[]
+  advertisements       Advertisement[]
+  commissions          PlatformCommission[]
+  certificates         SellerCertificate[]
+  contacts             SellerContact[]
+  media                SellerMedia[]
+}
+
+model Subscription {
+  id        String             @id @default(uuid())
+  user      User               @relation(fields: [userId], references: [id])
+  userId    String
+  seller    Seller             @relation(fields: [sellerId], references: [id])
+  sellerId  String
+  status    SubscriptionStatus
+  label     String?
+  
+  bottleBalance SubscriptionBottleBalance?
+  depositAccount DepositAccount?
+  deliveryAddress SubscriptionDeliveryAddress?
+  orders        Order[]
+
+  deletedAt DateTime?
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  
+  @@index([userId])
+  @@index([sellerId])
+}
+
+model SellerLocation {
+  id             String    @id @default(uuid())
+  seller         Seller    @relation(fields: [sellerId], references: [id])
+  sellerId       String
+  latitude       Decimal
+  longitude      Decimal
+  region         String
+  city           String
+  address        String
+  isMainLocation Boolean   @default(false)
+  
+  deletedAt      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  
+  @@index([sellerId])
+}
+
+
+model SellerRegion {
+  id        String    @id @default(uuid())
+  seller    Seller    @relation(fields: [sellerId], references: [id])
+  sellerId  String
+  region    Region    @relation(fields: [regionId], references: [id])
+  regionId  Int
+  
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([sellerId])
+  @@index([regionId])
+}
+
+model SellerDistrict {
+  id        String    @id @default(uuid())
+  seller    Seller    @relation(fields: [sellerId], references: [id])
+  sellerId  String
+  district  District  @relation(fields: [districtId], references: [id])
+  districtId Int
+  
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([sellerId])
+  @@index([districtId])
+}
+
+model SubscriptionBottleBalance {
+  id                    String        @id @default(uuid())
+  subscription          Subscription  @relation(fields: [subscriptionId], references: [id])
+  subscriptionId        String        @unique
+  totalBottlesPurchased Int
+  totalBottlesDelivered Int
+  
+  deletedAt             DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+}
+
+model Product {
+  id               String   @id @default(uuid())
+  seller           Seller   @relation(fields: [sellerId], references: [id])
+  sellerId         String
+  name             String
+  volume           Decimal
+  pricePerBottle   Decimal  @db.Decimal(12, 2)
+  depositPerBottle Decimal  @db.Decimal(12, 2) @default(0)
+  isActive         Boolean  @default(true)
+  
+  deletedAt        DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  items            OrderItem[]
+
+  @@index([sellerId])
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id])
+  subscriptionId String
+  status         OrderStatus
+  paymentType    OrderPaymentType @default(PREPAID)
+  totalPrice     Decimal     @db.Decimal(12, 2)
+  deliveryFee    Decimal     @db.Decimal(12, 2)
+  discountAmount   Decimal     @db.Decimal(12, 2)
+  bottlesDelivered Int         @default(0)
+  depositCharged   Decimal     @db.Decimal(12, 2) @default(0)
+  discountRuleId   String?
+  giftValueApplied Decimal     @db.Decimal(12, 2) @default(0)
+  
+  items          OrderItem[]
+  orderGifts     OrderGift[]
+  payments       Payment[]
+  delivery       Delivery?
+  addressSnapshot OrderAddressSnapshot?
+  commissions    PlatformCommission[]
+  
+  deletedAt      DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([subscriptionId])
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+  price     Decimal @db.Decimal(12, 2)
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model OrderGift {
+  id                  String   @id @default(uuid())
+  order               Order    @relation(fields: [orderId], references: [id])
+  orderId             String
+  gift                Gift     @relation(fields: [giftId], references: [id])
+  giftId              String
+  quantity            Int
+  marketValueSnapshot Decimal  @db.Decimal(12, 2)
+  createdAt           DateTime @default(now())
+
+  @@index([orderId])
+  @@index([giftId])
+}
+
+model Payment {
+  id        String        @id @default(uuid())
+  order     Order         @relation(fields: [orderId], references: [id])
+  orderId   String
+  amount    Decimal @db.Decimal(12, 2)
+  method    PaymentMethod
+  status    PaymentStatus
+  createdAt DateTime      @default(now())
+
+  refunds   Refund[]
+
+  @@index([orderId])
+}
+
+model Refund {
+  id        String   @id @default(uuid())
+  payment   Payment  @relation(fields: [paymentId], references: [id])
+  paymentId String
+  amount    Decimal @db.Decimal(12, 2)
+  reason    String
+  createdAt DateTime @default(now())
+
+  @@index([paymentId])
+}
+
+model DeliveryAgent {
+  id        String   @id @default(uuid())
+  seller    Seller   @relation(fields: [sellerId], references: [id])
+  sellerId  String
+  name      String
+  phone     String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  deliveries Delivery[]
+
+  @@index([sellerId])
+}
+
+model Delivery {
+  id              String        @id @default(uuid())
+  order           Order         @relation(fields: [orderId], references: [id])
+  orderId         String        @unique
+  deliveryAgent   DeliveryAgent @relation(fields: [deliveryAgentId], references: [id])
+  deliveryAgentId String
+  status          DeliveryStatus
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([orderId])
+  @@index([deliveryAgentId])
+}
+
+model DiscountRule {
+  id                 String    @id @default(uuid())
+  seller             Seller    @relation(fields: [sellerId], references: [id])
+  sellerId           String
+  minBottles         Int
+  discountPercentage Decimal
+  isActive           Boolean   @default(true)
+  validFrom          DateTime?
+  validTo            DateTime?
+  
+  giftRules          GiftRule[]
+  
+  deletedAt          DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([sellerId])
+}
+
+model Gift {
+  id          String     @id @default(uuid())
+  name        String
+  description String?
+  imageUrl    String?
+  marketValue Decimal @db.Decimal(12, 2)
+  
+  giftRules   GiftRule[]
+  orderGifts  OrderGift[]
+  
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model GiftRule {
+  id             String       @id @default(uuid())
+  discountRule   DiscountRule @relation(fields: [discountRuleId], references: [id])
+  discountRuleId String
+  gift           Gift         @relation(fields: [giftId], references: [id])
+  giftId         String
+  
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([discountRuleId])
+  @@index([giftId])
+}
+
+model Advertisement {
+  id        String              @id @default(uuid())
+  seller    Seller              @relation(fields: [sellerId], references: [id])
+  sellerId  String
+  title     String
+  imageUrl  String?
+  status    AdvertisementStatus
+  
+  campaigns AdvertisementCampaign[]
+  
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  @@index([sellerId])
+}
+
+model AdvertisementPlacement {
+  id          String                  @id @default(uuid())
+  name        String
+  description String?
+  
+  campaigns   AdvertisementCampaign[]
+  
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+}
+
+model AdvertisementCampaign {
+  id          String                 @id @default(uuid())
+  advertisement Advertisement        @relation(fields: [advertisementId], references: [id])
+  advertisementId String
+  placement   AdvertisementPlacement @relation(fields: [placementId], references: [id])
+  placementId String
+  startDate   DateTime
+  endDate     DateTime
+  price       Decimal @db.Decimal(12, 2)
+  status      String 
+  
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  @@index([advertisementId])
+  @@index([placementId])
+}
+
+model PlatformCommission {
+  id        String   @id @default(uuid())
+  order     Order    @relation(fields: [orderId], references: [id])
+  orderId   String
+  seller    Seller   @relation(fields: [sellerId], references: [id])
+  sellerId  String
+  amount    Decimal @db.Decimal(12, 2)
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@index([sellerId])
+}
+
+model DepositAccount {
+  id                 String       @id @default(uuid())
+  subscription       Subscription @relation(fields: [subscriptionId], references: [id])
+  subscriptionId     String       @unique
+  bottlesGiven       Int          @default(0)
+  bottlesReturned    Int          @default(0)
+  bottlesLost        Int          @default(0)
+  depositPerBottle   Decimal      @db.Decimal(12, 2) @default(0)
+  totalDepositPaid   Decimal      @db.Decimal(12, 2) @default(0)
+  companyOwnedAmount Decimal      @db.Decimal(12, 2) @default(0)
+  
+  deletedAt          DateTime?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+}
+
+
+
+
+enum UserRole {
+  USER
+  SELLER_ADMIN
+  DELIVERY_AGENT
+  PLATFORM_ADMIN
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLATION_REQUESTED
+  CANCELLED
+  SELLER_APPROVED
+  SELLER_REJECTED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  DELIVERED
+  CANCELLED
+}
+
+enum OrderPaymentType {
+  PREPAID
+  PAY_PER_ORDER
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  CLICK
+  PAYME
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
+enum DeliveryStatus {
+  PENDING
+  IN_PROGRESS
+  DELIVERED
+}
+
+enum WaterSourceType {
+  FILTERED_TAP
+  UNDERGROUND
+  SPRING
+  MIXED
+}
+
+enum AdvertisementStatus {
+  ACTIVE
+  PAUSED
+  FINISHED
+}
+
+model SellerCertificate {
+  id          String   @id @default(uuid())
+  seller      Seller   @relation(fields: [sellerId], references: [id])
+  sellerId    String
+  type        String
+  issuedBy    String
+  validUntil  DateTime
+  documentUrl String
+  createdAt   DateTime @default(now())
+
+  @@index([sellerId])
+}
+
+model SellerContact {
+  id        String            @id @default(uuid())
+  seller    Seller            @relation(fields: [sellerId], references: [id])
+  sellerId  String
+  type      SellerContactType
+  value     String
+  createdAt DateTime          @default(now())
+
+  @@index([sellerId])
+}
+
+model SellerMedia {
+  id        String          @id @default(uuid())
+  seller    Seller          @relation(fields: [sellerId], references: [id])
+  sellerId  String
+  type      SellerMediaType
+  imageUrl  String
+  createdAt DateTime        @default(now())
+
+  @@index([sellerId])
+}
+
+enum SellerContactType {
+  PHONE
+  TELEGRAM
+  INSTAGRAM
+  WEBSITE
+}
+
+enum SellerMediaType {
+  LOGO
+  WATER_IMAGE
+  COMPANY_IMAGE
+}
+
+model SubscriptionDeliveryAddress {
+  id              String      @id @default(uuid())
+  subscription    Subscription @relation(fields: [subscriptionId], references: [id])
+  subscriptionId  String      @unique
+  address         UserAddress @relation(fields: [addressId], references: [id])
+  addressId       String
+  
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([addressId])
+}
+
+model OrderAddressSnapshot {
+  id        String   @id @default(uuid())
+  order     Order    @relation(fields: [orderId], references: [id])
+  orderId   String   @unique
+  
+  region    String?
+  city      String?
+  address   String
+  latitude  Decimal? @db.Decimal(12, 2)
+  longitude Decimal? @db.Decimal(12, 2)
+  
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+}
+
+// Reference Data Models
+model Region {
+  id        Int        @id
+  soatoId   Int        @unique
+  nameUz    String?
+  nameRu    String?
+  nameOz    String?
+
+  districts District[]
+  sellerRegions SellerRegion[]
+  users     User[]
+  userAddresses UserAddress[]
+}
+
+model District {
+  id        Int      @id
+  soatoId   Int      @unique
+  regionId  Int
+  nameUz    String?
+  nameRu    String?
+  nameOz    String?
+
+  region    Region   @relation(fields: [regionId], references: [id])
+  sellerDistricts SellerDistrict[]
+  users     User[]
+  userAddresses UserAddress[]
+}

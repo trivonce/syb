@@ -1,0 +1,77 @@
+2026-02-05T03:59:40.234028Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/.turbo-cookie")}
+2026-02-05T03:59:40.234038Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2026-02-05T03:59:40.334289Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/1.cookie")}
+2026-02-05T03:59:40.334302Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2026-02-05T03:59:42.134043Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/bot/dist/bot.js"), AnchoredSystemPathBuf("apps/bot/dist/services/api.service.js")}
+2026-02-05T03:59:42.134065Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("bot"), path: AnchoredSystemPathBuf("apps/bot") }}))
+2026-02-05T03:59:43.233245Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/shared/dist/dto/index.js"), AnchoredSystemPathBuf("packages/shared/dist/interfaces/index.js"), AnchoredSystemPathBuf("packages/shared/dist/index.js"), AnchoredSystemPathBuf("packages/shared/dist/enums/index.d.ts"), AnchoredSystemPathBuf("packages/shared/dist/dto/index.d.ts"), AnchoredSystemPathBuf("packages/shared/dist/enums/index.js"), AnchoredSystemPathBuf("packages/shared/dist/index.d.ts"), AnchoredSystemPathBuf("packages/shared/dist/interfaces/index.d.ts")}
+2026-02-05T03:59:43.233263Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/shared"), path: AnchoredSystemPathBuf("packages/shared") }}))
+2026-02-05T03:59:43.533382Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/config/dist/index.js"), AnchoredSystemPathBuf("packages/config/dist/index.d.ts")}
+2026-02-05T03:59:43.533391Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/config"), path: AnchoredSystemPathBuf("packages/config") }}))
+2026-02-05T04:01:34.433922Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/config/src/index.ts")}
+2026-02-05T04:01:34.433945Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/config"), path: AnchoredSystemPathBuf("packages/config") }}))
+2026-02-05T04:01:34.833283Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/config/dist/index.d.ts"), AnchoredSystemPathBuf("packages/config/dist/index.js")}
+2026-02-05T04:01:34.833291Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/config"), path: AnchoredSystemPathBuf("packages/config") }}))
+2026-02-05T04:01:44.832561Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/config/dist/index.d.ts"), AnchoredSystemPathBuf("packages/config/dist/index.js")}
+2026-02-05T04:01:44.832571Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/config"), path: AnchoredSystemPathBuf("packages/config") }}))
+2026-02-05T04:01:44.843384Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2026-02-05T04:01:50.733665Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/bot/dist/bot.js"), AnchoredSystemPathBuf("apps/bot/dist/services/api.service.js")}
+2026-02-05T04:01:50.733673Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("bot"), path: AnchoredSystemPathBuf("apps/bot") }}))
+2026-02-05T04:01:50.733684Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2026-02-05T13:23:54.185618Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T13:23:54.186787Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T13:54:46.519011Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T13:54:46.519489Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T13:55:00.012456Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/api/dist/app.module.d.ts"), AnchoredSystemPathBuf("apps/api/dist/main.d.ts"), AnchoredSystemPathBuf("apps/api/dist/modules/auth/auth.service.d.ts"), AnchoredSystemPathBuf("apps/api/dist/modules/auth/auth.module.d.ts"), AnchoredSystemPathBuf("apps/api/dist/infrastructure/database/prisma.module.d.ts"), AnchoredSystemPathBuf("apps/api/dist/modules/users/users.service.d.ts"), AnchoredSystemPathBuf("apps/api/dist/modules/users/users.module.d.ts"), AnchoredSystemPathBuf("apps/api/dist/infrastructure/database/prisma.service.d.ts")}
+2026-02-05T13:55:00.012465Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("api"), path: AnchoredSystemPathBuf("apps/api") }}))
+2026-02-05T13:55:00.113190Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/api/dist/modules/auth/auth.controller.d.ts"), AnchoredSystemPathBuf("apps/api/dist/modules/auth/providers/password.provider.d.ts"), AnchoredSystemPathBuf("apps/api/dist/modules/auth/providers/telegram-bot.provider.d.ts"), AnchoredSystemPathBuf("apps/api/dist/modules/auth/providers/telegram-web.provider.d.ts"), AnchoredSystemPathBuf("apps/api/dist/modules/auth/providers/auth-provider.interface.d.ts"), AnchoredSystemPathBuf("apps/api/dist/tsconfig.tsbuildinfo")}
+2026-02-05T13:55:00.113199Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("api"), path: AnchoredSystemPathBuf("apps/api") }}))
+2026-02-05T13:55:00.113223Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2026-02-05T13:57:16.913202Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T13:57:16.913221Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T13:59:44.238578Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T13:59:44.238606Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:03:41.337087Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:03:41.337103Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:06:43.037036Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:06:43.037053Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:08:34.537171Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:08:34.537181Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:12:47.535494Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:12:47.535514Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:17:11.077905Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:17:11.077945Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:20:01.575059Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:20:01.575078Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:22:00.074426Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:22:00.074442Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:24:54.072083Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:24:54.072096Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:27:44.569795Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:27:44.569807Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:32:00.403700Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:32:00.403721Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:37:05.701816Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:37:05.701833Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:39:07.800836Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:39:07.800855Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:40:52.499701Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:40:52.499717Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:42:05.100829Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:42:05.100850Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:46:26.734983Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:46:26.735008Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:48:09.634664Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:48:09.634684Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:48:46.134994Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:48:46.135002Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:50:09.934416Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:50:09.934456Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T14:52:10.335437Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T14:52:10.335497Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T15:01:37.823514Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T15:01:37.823536Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T15:51:39.423149Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T15:51:39.423744Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))
+2026-02-05T15:56:48.415484Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages/database/prisma/schema.prisma")}
+2026-02-05T15:56:48.415504Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@repo/database"), path: AnchoredSystemPathBuf("packages/database") }}))

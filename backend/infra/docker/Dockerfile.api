@@ -1,0 +1,26 @@
+FROM node:18-alpine AS base
+
+# Install pnpm
+RUN npm install -g pnpm
+
+# Prune
+FROM base AS pruner
+WORKDIR /app
+COPY . .
+RUN pnpm dlx turbo prune --scope=api --docker
+
+# Builder
+FROM base AS builder
+WORKDIR /app
+COPY --from=pruner /app/out/json .
+COPY --from=pruner /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
+RUN pnpm install
+
+COPY --from=pruner /app/out/full .
+RUN pnpm turbo run build --filter=api...
+
+# Runner
+FROM base AS runner
+WORKDIR /app
+COPY --from=builder /app .
+CMD [ "node", "apps/api/dist/main.js" ]
